@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudPulse — Cloud Resource & Cost Monitoring</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hero-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      color: #818cf8;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-size: 3.25rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto 2.5rem auto;
+      line-height: 1.6;
+    }
+    .hero-cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      text-align: left;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      transition: transform var(--transition-fast);
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-container">
+    <div class="hero-badge">
+      <span class="pulse-dot"></span> Real-time Cloud Telemetry & Cost Engine
+    </div>
+    
+    <h1 class="hero-title">
+      Monitor Cloud Resources &<br>
+      <span style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Predict AWS Costs Effortlessly
+      </span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Connect read-only AWS IAM credentials to automatically poll EC2 instances, S3 storage volumes, and Lambda functions with real-time cost estimation and breach alerting.
+    </p>
+
+    <div class="hero-cta-group">
+      <a href="login.html" class="btn btn-primary" style="padding: 0.85rem 1.75rem; font-size: 1rem;">
+        Launch Dashboard →
+      </a>
+      <a href="register.html" class="btn btn-secondary" style="padding: 0.85rem 1.75rem; font-size: 1rem;">
+        Create Free Account
+      </a>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Least-Privilege Security</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+          Operates strictly with read-only IAM permissions. Credentials are encrypted at rest with Fernet and masked in UI.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Automated Telemetry</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+          Continuous background polling via APScheduler + instant on-demand "Refresh Now" for EC2, S3, and Lambda.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Rule-Based Cost Modeling</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+          Compute instant hourly & monthly cost estimates without needing costly billing APIs.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🚨</div>
+        <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Threshold Breach Alerts</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+          Define custom budget or resource limit triggers with automated email dispatch and historical audit logs.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    if (isAuthenticated()) {
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>
